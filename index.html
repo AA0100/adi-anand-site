@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-theme="night" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adi Anand · Reservoir physics and agentic AI, built by one person who writes both</title>
+  <meta name="description" content="Adi Anand, Principal Energy Consultant and ex-Shell reservoir engineer. Agentic, uncertainty-aware software for subsurface and wells: STPF, WellPulse AI, PRISM, AETHER, HEADWATERS, SPECTRE, LtRO and AURORA.">
+  <meta property="og:title" content="Adi Anand · Agentic AI and hybrid physics-ML for subsurface and wells">
+  <meta property="og:description" content="Nineteen years in oil and gas, seventeen at Shell. Ten accelerators shipped, seven at production grade. Every forecast with P10/P50/P90.">
+  <meta property="og:type" content="profile">
+  <meta property="og:image" content="assets/adi.webp">
+  <meta name="theme-color" content="#0a1628">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3'%3E%3Cstop offset='0' stop-color='%2399f2f7'/%3E%3Cstop offset='.6' stop-color='%230085ca'/%3E%3Cstop offset='1' stop-color='%23052a4a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='800' font-size='28' fill='%23041220'%3EAA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>try{const p=JSON.parse(localStorage.getItem("adi-site")||"{}");if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.mode)document.documentElement.dataset.mode=p.mode;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+
+  <header class="topbar" role="banner">
+    <div class="wrap">
+      <a class="brand" href="#hero"><span class="mono">AA</span><span>Adi Anand<small>Subsurface × agentic AI</small></span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#fusion">Disciplines</a><a href="#portfolio">Portfolio</a><a href="#research">Research</a><a href="#clients">Clients</a><a href="#timeline">Career</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="right">
+        <span class="pill hide-s" id="personaPill">Viewing as guest</span>
+        <select class="ctl hide-s" id="themeSel" aria-label="Theme"><option value="night">Reservoir night</option><option value="paper">Paper</option></select>
+        <button class="btn icon" id="modeBtn" aria-label="Switch mode" title="Dark or light (M)">☾</button>
+        <button class="btn icon hide-s" id="motionBtn" aria-label="Toggle motion" aria-pressed="false" title="Motion on or off">◐</button>
+        <button class="btn icon hide-s" id="keysBtn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+        <button class="btn" id="palBtn" title="Command palette"><span class="hide-s">Search</span> <kbd>Ctrl</kbd><kbd>K</kbd></button>
+      </div>
+    </div>
+  </header>
+  <div class="honesty" role="note"><div class="wrap"><span id="honestyText"></span></div></div>
+
+  <main id="view">
+    <!-- START HERE -->
+    <section id="hero" aria-labelledby="heroClaim">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow acc" id="heroEyebrow"></div>
+            <h1 id="heroClaim"></h1>
+            <div class="role" id="heroRole"></div>
+            <p class="lead" id="heroLead"></p>
+            <div class="hero-cta">
+              <button class="btn pri" data-tour>Start the tour</button>
+              <a class="btn" href="#portfolio">Open the portfolio</a>
+              <a class="btn" href="#timeline">Replay the career</a>
+              <button class="btn ghost" id="copyMail">Copy email</button>
+            </div>
+            <div class="suggest" id="suggest"></div>
+          </div>
+          <div class="hero-viz" aria-label="Portrait of Adi Anand over a synthetic well-connectivity field">
+            <div class="halo" aria-hidden="true"></div>
+            <canvas id="heroField" aria-hidden="true"></canvas>
+            <img class="portrait" src="assets/adi.webp" alt="Adi Anand" width="900" height="1309" fetchpriority="high">
+            <div class="hero-tags l" aria-hidden="true"><span class="tag">● 27 producers · 8 injectors</span><span class="tag">◆ 22 of 56 links non-neighbour</span></div>
+            <div class="hero-tags r" aria-hidden="true"><span class="tag">P10 · P50 · P90 by default</span><span class="tag">synthetic · Aurelia Noord</span></div>
+          </div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="personas">
+          <div class="eyebrow">Start as</div>
+          <div class="persona-row" id="personaRow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCIPLINES -->
+    <section id="fusion" aria-labelledby="fusionH">
+      <div class="wrap">
+        <div class="sec-head"><div><div class="eyebrow acc">FUSE</div><h2 id="fusionH">Four disciplines, one seat at the seam</h2><p>Reservoir physics keeps the machine learning honest. Software makes it run as a service. Business makes it fundable. The bars are self-assessed; the evidence sits beside them.</p></div></div>
+        <div class="fusion-grid">
+          <div class="venn reveal"><svg id="venn" viewBox="0 0 400 320" role="img" aria-label="Overlap of reservoir engineering, software engineering, data science and business, with hybrid physics and ML at the centre"></svg><div class="cap">The centre is where the work happens: physics-informed models that ship as governed services. Hover a row to light its circle.</div></div>
+          <div class="disc" id="disc"></div>
+        </div>
+        <div class="caps" id="caps"></div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" aria-labelledby="portH">
+      <div class="wrap">
+        <div class="sec-head"><div><div class="eyebrow acc">BUILD</div><h2 id="portH">Ten systems that run, chained into one loop</h2><p>Generate physics-true data, simulate and design, forecast with ranges, ask what-if, monitor and diagnose, then decide under governance. Each card is a system with an API; click one for the engines, the value and the evidence.</p></div></div>
+        <div class="flow" id="flow" aria-label="How the products chain"></div>
+        <div class="filters"><span class="eyebrow">Filter</span><div class="seg" id="filters"></div></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" aria-labelledby="resH">
+      <div class="wrap">
+        <div class="sec-head"><div><div class="eyebrow acc">PROVE</div><h2 id="resH">Innovation backed by R&amp;D, not by adjectives</h2><p>Five rules every artefact follows, then the fifteen pieces of differentiating IP across the portfolio, then the public record.</p></div></div>
+        <div class="doctrine" id="doctrine"></div>
+        <div class="ip-grid" id="ipGrid"></div>
+        <div class="pubs">
+          <div class="pub reveal"><h4>13 SPE papers · <span id="paperVenues" style="font-weight:500;color:var(--mut)"></span></h4><div class="chips" id="papers"></div><p class="note" id="patent"></p></div>
+          <div class="pub reveal"><h4>In preparation</h4><ul id="inPrep"></ul><p class="note">Abstracts and drafts, not yet peer reviewed.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section id="clients" aria-labelledby="clH">
+      <div class="wrap">
+        <div class="sec-head"><div><div class="eyebrow acc">SERVE</div><h2 id="clH">Operators, service companies and hyperscalers, 2025 to 2026</h2><p>Names mark engagements: presales, prototypes, proofs of concept, advisory and knowledge transfer. No client data appears on this site.</p></div></div>
+        <div class="logo-strip" id="logos" aria-hidden="true"></div>
+        <div class="client-groups" id="clientGroups"></div>
+      </div>
+    </section>
+
+    <!-- CAREER -->
+    <section id="timeline" aria-labelledby="tlH">
+      <div class="wrap">
+        <div class="sec-head"><div><div class="eyebrow acc">LOOK BACK</div><h2 id="tlH">Nineteen years, from Bangalore to The Hague</h2><p>Fifteen years of simulation, EOR and uncertainty at Shell across India, Russia, the Netherlands, Malaysia and Oman. Then product ownership of an AI platform. Then the factory of agentic tools you see above.</p></div></div>
+        <div class="dock reveal">
+          <div class="dock-head">
+            <span class="year num" id="tlYear">2026-11</span>
+            <span class="cur" id="tlCur"></span>
+            <button class="btn sm pri" id="tlPlay">▶ Replay history</button>
+            <div class="seg" id="tlSpeed" aria-label="Replay speed"><button data-s="1" aria-pressed="true">1×</button><button data-s="2" aria-pressed="false">2×</button><button data-s="4" aria-pressed="false">4×</button></div>
+            <button class="btn sm" id="tlReset">Today</button>
+          </div>
+          <div class="dock-body"><svg id="tl" role="img" aria-label="Career timeline with role, learning and focus lanes"></svg></div>
+          <div class="dock-foot"><span class="lg"><i style="background:var(--acc)"></i>Role</span><span class="lg"><i style="background:var(--agent)"></i>Learning</span><span class="lg"><i style="background:var(--teal)"></i>Reservoir engineering</span><span class="lg"><i style="background:var(--green)"></i>Leadership</span><span class="lg"><i style="background:var(--amber)"></i>Data science</span><span class="lg"><i style="background:var(--violet)"></i>AI product</span><span class="lg"><i style="background:var(--blue)"></i>Agentic systems</span><span style="margin-left:auto">Source: CV · <kbd>R</kbd> replays</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" aria-labelledby="eduH">
+      <div class="wrap">
+        <div class="sec-head"><div><div class="eyebrow acc">CREDENTIALS</div><h2 id="eduH">Petroleum engineering, an MBA, data science and computer science</h2></div></div>
+        <div class="three">
+          <div class="list-card reveal"><h4>Degrees</h4><div id="edu"></div></div>
+          <div class="list-card reveal"><h4>Certifications</h4><div id="certs"></div></div>
+          <div class="list-card reveal"><h4>Awards</h4><div id="awards"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="ctH">
+      <div class="wrap">
+        <div class="contact reveal">
+          <div><div class="eyebrow acc">TALK</div><h2 id="ctH">If the problem sits between the reservoir and the model, write to me.</h2><p class="lead">Field development planning, reservoir management, forecasting with honest ranges, agentic workflows that a review board can accept. Advisory, prototypes or a full build.</p></div>
+          <div class="ways">
+            <a class="way" id="mailWay" href="#"><span class="ic">@</span><span><b></b><span>Personal email · replies within a few days</span></span></a>
+            <a class="way" id="liWay" href="#" target="_blank" rel="noopener"><span class="ic">in</span><span><b></b><span>LinkedIn</span></span></a>
+            <span class="way" id="locWay"><span class="ic">◎</span><span><b></b><span>Available across Europe and the Middle East</span></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo"><div class="wrap"><span>Adi Anand</span><span>Updated <span id="updated"></span></span><span>Static site · no cookies · no analytics · theme and persona stay in your browser</span><span>Navigator answers are scripted from this page; no model runs</span><span>Reduced motion honoured</span></div></footer>
+
+  <!-- drawer -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head"><div class="t"><div class="crumb" id="drawerCrumb"></div><h3 id="drawerTitle"></h3></div><button class="btn icon" id="drawerClose" aria-label="Close">✕</button></div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="verbbar" id="verbbar"></div>
+  </aside>
+
+  <!-- palette -->
+  <div class="palette" id="palette" role="dialog" aria-label="Command palette">
+    <div class="box"><input id="palInput" placeholder="Jump to a section, open a product, run a command…" aria-label="Search"><ul id="palList" role="listbox"></ul><div class="foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div></div>
+  </div>
+
+  <!-- keyboard sheet -->
+  <dialog id="keys" aria-labelledby="keysH">
+    <div class="dh"><b id="keysH">Keyboard</b><button class="btn icon" id="keysClose" aria-label="Close">✕</button></div>
+    <div class="db keys">
+      <span><kbd>Ctrl</kbd><kbd>K</kbd></span><span>Command palette</span>
+      <span><kbd>?</kbd></span><span>This sheet</span>
+      <span><kbd>T</kbd></span><span>Start the tour</span>
+      <span><kbd>A</kbd></span><span>Ask the navigator</span>
+      <span><kbd>M</kbd></span><span>Dark or light mode</span>
+      <span><kbd>R</kbd></span><span>Replay the career</span>
+      <span><kbd>1</kbd> … <kbd>8</kbd></span><span>Jump to a section</span>
+      <span><kbd>Esc</kbd></span><span>Close the top layer</span>
+      <span><kbd>Tab</kbd></span><span>Move through cards; <kbd>Enter</kbd> opens</span>
+    </div>
+  </dialog>
+
+  <!-- tour -->
+  <div class="tour-ring" id="tourRing" style="display:none" aria-hidden="true"></div>
+  <div class="coach" id="coach" style="display:none" role="dialog" aria-labelledby="coachTitle">
+    <div class="step" id="coachStep"></div><h4 id="coachTitle"></h4><p id="coachBody"></p>
+    <div class="row2"><button class="btn sm" id="coachBack">← Back</button><button class="btn sm pri" id="coachNext">Next →</button><button class="btn sm ghost" id="coachSkip">Skip</button><label><input type="checkbox" id="coachDont"> Don't show on start</label></div>
+  </div>
+
+  <!-- navigator -->
+  <div class="navr" id="navr" role="dialog" aria-labelledby="navH">
+    <div class="nh"><div style="flex:1"><b id="navH">Ask the navigator</b><small>Scripted · answers only from this page · 0 LLM calls</small></div><span class="chip agent">AGENT</span><button class="btn icon" id="navClose" aria-label="Close">✕</button></div>
+    <div class="prov">Can see: the text of this page, the product cards, the CV-derived timeline. Cannot see: anything else. Nothing you type is sent anywhere.</div>
+    <div class="msgs" id="msgs"></div>
+    <div class="sugg" id="navSugg"></div>
+    <form id="navForm"><input id="navInput" placeholder="Ask about a product, a client, the career…" autocomplete="off"><button class="btn pri sm" type="submit">Ask</button></form>
+    <div class="foot">Suggestion generated locally from page content. Validate anything important with Adi directly.</div>
+  </div>
+  <button class="orb" id="orb" aria-label="Ask the navigator" aria-expanded="false" aria-controls="navr"><span class="sw a"></span><span class="sw b"></span><span class="sw c"></span><span class="core"></span><span class="pt"></span><span class="pt"></span><span class="pt"></span><span class="pt"></span><span class="pt"></span><span class="pt"></span></button>
+  <span class="orb-label" aria-hidden="true">Ask the navigator · A</span>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
