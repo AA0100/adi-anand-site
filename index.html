@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261130g">
   <script>try{const p=JSON.parse(localStorage.getItem("adi-site")||"{}");if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.mode)document.documentElement.dataset.mode=p.mode;}catch(e){}</script>
 </head>
 <body>
@@ -24,7 +24,7 @@
     <div class="wrap">
       <a class="brand" href="#hero"><span class="mono">AA</span><span>Adi Anand<small>Subsurface × agentic AI</small></span></a>
       <nav class="nav" aria-label="Sections">
-        <a href="#fusion">Disciplines</a><a href="#portfolio">Portfolio</a><a href="#research">Research</a><a href="#clients">Clients</a><a href="#timeline">Career</a><a href="#education">Education</a><a href="#contact">Contact</a>
+        <a href="#portfolio">Systems</a><a href="#research">Techniques</a><a href="#fields">Fields</a><a href="#clients">Clients</a><a href="#fusion">Disciplines</a><a href="#timeline">Career</a><a href="#contact">Contact</a>
       </nav>
       <div class="right">
         <span class="pill hide-s" id="personaPill">Viewing as guest</span>
@@ -41,6 +41,7 @@
   <main id="view">
     <!-- START HERE -->
     <section id="hero" aria-labelledby="heroClaim">
+      <canvas id="heroField" class="hero-bg" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy">
@@ -48,20 +49,18 @@
             <h1 id="heroClaim"></h1>
             <div class="role" id="heroRole"></div>
             <p class="lead" id="heroLead"></p>
+            <div class="hchips" id="heroChips"></div>
             <div class="hero-cta">
               <button class="btn pri" data-tour>Start the tour</button>
-              <a class="btn" href="#portfolio">Open the portfolio</a>
-              <a class="btn" href="#timeline">Replay the career</a>
+              <a class="btn" href="#portfolio">Open the systems</a>
+              <a class="btn" href="#fields">See the fields</a>
               <button class="btn ghost" id="copyMail">Copy email</button>
             </div>
             <div class="suggest" id="suggest"></div>
           </div>
-          <div class="hero-viz" aria-label="Portrait of Adi Anand over a synthetic well-connectivity field">
+          <div class="hero-viz" aria-label="Portrait of Adi Anand over a synthetic field-scale reservoir model">
             <div class="halo" aria-hidden="true"></div>
-            <canvas id="heroField" aria-hidden="true"></canvas>
             <img class="portrait" src="assets/adi.webp" alt="Adi Anand" width="900" height="1309" fetchpriority="high">
-            <div class="hero-tags l" aria-hidden="true"><span class="tag">● 27 producers · 8 injectors</span><span class="tag">◆ 22 of 56 links non-neighbour</span></div>
-            <div class="hero-tags r" aria-hidden="true"><span class="tag">P10 · P50 · P90 by default</span><span class="tag">synthetic · Aurelia Noord</span></div>
           </div>
         </div>
         <div class="kpis" id="kpis"></div>
@@ -69,6 +68,49 @@
           <div class="eyebrow">Start as</div>
           <div class="persona-row" id="personaRow"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- SYSTEMS -->
+    <section id="portfolio" aria-labelledby="portH">
+      <div class="wrap">
+        <div class="sec-head"><div><div class="eyebrow acc">BUILD</div><h2 id="portH">Thirty systems, from field studies to agentic platforms</h2><p>Enterprise-grade and field-agnostic: any grid, any simulator, any well count. The agentic systems chain into one loop; the Shell platforms and studies are where the physics was earned. Click a card for techniques, value, clients and evidence.</p></div></div>
+        <div class="flow" id="flow" aria-label="How the systems chain"></div>
+        <div class="filters"><div class="seg" id="groupTabs"></div><span class="pill" id="groupCount"></span></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- TECHNIQUES -->
+    <section id="research" aria-labelledby="resH">
+      <div class="wrap">
+        <div class="sec-head"><div><div class="eyebrow acc">PROVE</div><h2 id="resH">Techniques in use, backed by R&amp;D</h2><p>Five rules every artefact follows, then the methods grouped by what they do, then the public record. The inventions themselves stay in the papers and the rooms where they belong.</p></div></div>
+        <div class="doctrine" id="doctrine"></div>
+        <div class="tech-grid" id="techGrid"></div>
+        <div class="pubs">
+          <div class="pub reveal"><h4>13 SPE papers · <span id="paperVenues" style="font-weight:500;color:var(--mut)"></span></h4><div class="chips" id="papers"></div><p class="note" id="patent"></p></div>
+          <div class="pub reveal"><h4>In preparation</h4><ul id="inPrep"></ul><p class="note">Abstracts and drafts, not yet peer reviewed.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIELDS -->
+    <section id="fields" aria-labelledby="fieldsH">
+      <div class="wrap">
+        <div class="sec-head"><div><div class="eyebrow acc">OPERATE</div><h2 id="fieldsH">Fields and assets on four continents, concept to operation</h2><p>Giant carbonates, heavy-oil steam floods, deep-water waterfloods, pre-salt gas injection, floating LNG and a Siberian field run on site. Drag the globe or pick a point.</p></div></div>
+        <div class="fields-grid">
+          <div class="globe-wrap reveal"><canvas id="globe" role="img" aria-label="Rotating globe with the fields and assets Adi worked on"></canvas></div>
+          <div class="field-list reveal" id="fieldList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section id="clients" aria-labelledby="clH">
+      <div class="wrap">
+        <div class="sec-head"><div><div class="eyebrow acc">SERVE</div><h2 id="clH">Operators, service companies and hyperscalers, 2025 to 2026</h2><p>Names mark engagements: presales, prototypes, proofs of concept, advisory and knowledge transfer. No client data appears on this site.</p></div></div>
+        <div class="logo-strip" id="logos" aria-hidden="true"></div>
+        <div class="client-groups" id="clientGroups"></div>
       </div>
     </section>
 
@@ -84,42 +126,10 @@
       </div>
     </section>
 
-    <!-- PORTFOLIO -->
-    <section id="portfolio" aria-labelledby="portH">
-      <div class="wrap">
-        <div class="sec-head"><div><div class="eyebrow acc">BUILD</div><h2 id="portH">Ten systems that run, chained into one loop</h2><p>Generate physics-true data, simulate and design, forecast with ranges, ask what-if, monitor and diagnose, then decide under governance. Each card is a system with an API; click one for the engines, the value and the evidence.</p></div></div>
-        <div class="flow" id="flow" aria-label="How the products chain"></div>
-        <div class="filters"><span class="eyebrow">Filter</span><div class="seg" id="filters"></div></div>
-        <div class="grid" id="grid"></div>
-      </div>
-    </section>
-
-    <!-- RESEARCH -->
-    <section id="research" aria-labelledby="resH">
-      <div class="wrap">
-        <div class="sec-head"><div><div class="eyebrow acc">PROVE</div><h2 id="resH">Innovation backed by R&amp;D, not by adjectives</h2><p>Five rules every artefact follows, then the fifteen pieces of differentiating IP across the portfolio, then the public record.</p></div></div>
-        <div class="doctrine" id="doctrine"></div>
-        <div class="ip-grid" id="ipGrid"></div>
-        <div class="pubs">
-          <div class="pub reveal"><h4>13 SPE papers · <span id="paperVenues" style="font-weight:500;color:var(--mut)"></span></h4><div class="chips" id="papers"></div><p class="note" id="patent"></p></div>
-          <div class="pub reveal"><h4>In preparation</h4><ul id="inPrep"></ul><p class="note">Abstracts and drafts, not yet peer reviewed.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CLIENTS -->
-    <section id="clients" aria-labelledby="clH">
-      <div class="wrap">
-        <div class="sec-head"><div><div class="eyebrow acc">SERVE</div><h2 id="clH">Operators, service companies and hyperscalers, 2025 to 2026</h2><p>Names mark engagements: presales, prototypes, proofs of concept, advisory and knowledge transfer. No client data appears on this site.</p></div></div>
-        <div class="logo-strip" id="logos" aria-hidden="true"></div>
-        <div class="client-groups" id="clientGroups"></div>
-      </div>
-    </section>
-
     <!-- CAREER -->
     <section id="timeline" aria-labelledby="tlH">
       <div class="wrap">
-        <div class="sec-head"><div><div class="eyebrow acc">LOOK BACK</div><h2 id="tlH">Nineteen years, from Bangalore to The Hague</h2><p>Fifteen years of simulation, EOR and uncertainty at Shell across India, Russia, the Netherlands, Malaysia and Oman. Then product ownership of an AI platform. Then the factory of agentic tools you see above.</p></div></div>
+        <div class="sec-head"><div><div class="eyebrow acc">LOOK BACK</div><h2 id="tlH">Nineteen years, from engineer to principal</h2><p>Engineer, project lead, surveillance lead, R&amp;D, SME, lead reservoir engineer, Front-End Development Manager and technical authority, Global Product Owner, Principal. Fifteen years of simulation, EOR and uncertainty at Shell; then AI product ownership; then the systems above.</p></div></div>
         <div class="dock reveal">
           <div class="dock-head">
             <span class="year num" id="tlYear">2026-11</span>
@@ -129,7 +139,7 @@
             <button class="btn sm" id="tlReset">Today</button>
           </div>
           <div class="dock-body"><svg id="tl" role="img" aria-label="Career timeline with role, learning and focus lanes"></svg></div>
-          <div class="dock-foot"><span class="lg"><i style="background:var(--acc)"></i>Role</span><span class="lg"><i style="background:var(--agent)"></i>Learning</span><span class="lg"><i style="background:var(--teal)"></i>Reservoir engineering</span><span class="lg"><i style="background:var(--green)"></i>Leadership</span><span class="lg"><i style="background:var(--amber)"></i>Data science</span><span class="lg"><i style="background:var(--violet)"></i>AI product</span><span class="lg"><i style="background:var(--blue)"></i>Agentic systems</span><span style="margin-left:auto">Source: CV · <kbd>R</kbd> replays</span></div>
+          <div class="dock-foot"><span class="lg"><i style="background:var(--acc)"></i>Role</span><span class="lg"><i style="background:var(--agent)"></i>Learning</span><span class="lg"><i style="background:var(--teal)"></i>Engineer · R&amp;D · SME</span><span class="lg"><i style="background:var(--amber)"></i>Lead RE · MENA SME</span><span class="lg"><i style="background:var(--green)"></i>FEDM · Technical Authority</span><span class="lg"><i style="background:var(--violet)"></i>Global Product Owner</span><span class="lg"><i style="background:var(--blue)"></i>Principal</span><span style="margin-left:auto">Source: CV · <kbd>R</kbd> replays</span></div>
         </div>
       </div>
     </section>
@@ -186,7 +196,7 @@
       <span><kbd>A</kbd></span><span>Ask the navigator</span>
       <span><kbd>M</kbd></span><span>Dark or light mode</span>
       <span><kbd>R</kbd></span><span>Replay the career</span>
-      <span><kbd>1</kbd> … <kbd>8</kbd></span><span>Jump to a section</span>
+      <span><kbd>1</kbd> … <kbd>9</kbd></span><span>Jump to a section</span>
       <span><kbd>Esc</kbd></span><span>Close the top layer</span>
       <span><kbd>Tab</kbd></span><span>Move through cards; <kbd>Enter</kbd> opens</span>
     </div>
@@ -213,7 +223,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=20261130g"></script>
+  <script src="globe.js?v=20261130g"></script>
+  <script src="art.js?v=20261130g"></script>
+  <script src="app.js?v=20261130g"></script>
 </body>
 </html>

@@ -10,7 +10,9 @@ GitHub Pages.
 |---|---|
 | `index.html` | Shell: top bar, honesty strip, sections, drawer, palette, keyboard sheet, coach cards, orb |
 | `styles.css` | Tokens (`UI_UX_MANDATE.md` §3), two theme families × two modes, components, motion |
-| `app.js` | Rendering, ten procedural canvas artifacts, timeline dock with replay, drawer, palette, tour, persona, scripted navigator |
+| `app.js` | Rendering, group tabs, drawer, palette, tour, persona, timeline dock with replay, fields list, scripted navigator |
+| `art.js` | Procedural visuals: a small perspective 3D renderer (hero point cloud, voxel block, structural surfaces with faults and sectors, response surface, ontology stack, slices, CO2 plume, steam chamber), 2D artifacts, and the interactive globe |
+| `globe.js` | Land dots at 1.5 degree spacing derived from Natural Earth 110m land (public domain); regenerate with a point-in-polygon pass over the GeoJSON |
 | `data.js` | Every word on the page. Edit this file to change content. |
 | `assets/adi.webp` | Portrait with the studio background removed |
 | `_shots/` | Screenshots from the last review |
@@ -24,8 +26,10 @@ Open `data.js`. Each block is a plain object:
 - `personas` · four start-here cards. A persona changes suggestions and the order of attention, never the data.
 - `disciplines` · the fusion rows. `level` is `[low, mid, high]` as a fraction; it is drawn as a spread bar and labelled self-assessed.
 - `capabilities` · chip groups.
-- `products` · one card per system. `art` picks the visual: `fan pulse prism voxel layers lattice satmap tree wave constellation`. `status` is one of `BUILT MVP PROTOTYPE POC DESIGN R&D`. `evidence` entries carry a `src` tag.
-- `ip`, `doctrine`, `papers`, `inPrep`, `clients`, `timeline`, `focusPhases`, `education`, `certifications`, `awards`.
+- `groups` and `products` · one card per system, 30 in two groups (agentic 2025 to 2026, Shell 2008 to 2025). `art` picks the visual (see `Art.kinds` in the console). `status` is one of `BUILT MVP PROTOTYPE POC DESIGN R&D DELIVERED`. `techniques` are named methods, no findings. `scale` states the reach. `evidence` entries carry a `src` tag.
+- `techniques` · the methods section, grouped. Name the method, keep the invention out.
+- `fields` · lat, lon, role for every field or asset on the globe; `hub: true` marks the arc origin.
+- `doctrine`, `papers`, `inPrep`, `clients`, `timeline` (role titles from the CV), `focusPhases` (the role ladder lane), `education`, `certifications`, `awards`.
 - `faq` · the scripted navigator. Keys are matched against the question; the answer links to a section or product. No model runs.
 - `tour` · coach-card steps.
 
@@ -51,6 +55,10 @@ except that the portrait preloads from a relative path, which browsers allow.
    `CNAME` file with the domain and point DNS at GitHub Pages.
 
 `.nojekyll` is present so Pages serves the files as they are.
+
+## Cache
+
+Asset links in `index.html` carry `?v=<date>`. Bump it after each change so Pages visitors get the new files.
 
 ## Keyboard
 
